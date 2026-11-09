@@ -1,0 +1,11 @@
+# Full-frame DMD RGB dataset for Ultralytics. Paths are relative to the repo root.
+path: data/processed/RGB
+train: yolo/train.txt
+val: yolo/val.txt
+test: yolo/test.txt
+
+names:
+  0: yawning
+  1: hand_over_mouth
+  2: drinking
+  3: phone_use

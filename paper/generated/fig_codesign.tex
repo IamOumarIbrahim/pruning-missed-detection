@@ -1,0 +1,32 @@
+\definecolor{dmsblue}{HTML}{2A78D6}
+\definecolor{dmsorange}{HTML}{EB6834}
+\definecolor{dmsaqua}{HTML}{1BAF7A}
+\definecolor{dmsink}{HTML}{52514E}
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=6.0cm, xmode=log, log basis x=10, grid=major,
+  grid style={line width=.2pt, draw=gray!25}, tick label style={font=\scriptsize}, label style={font=\small},
+  xlabel={Compute (GFLOPs, log scale)}, ylabel={Test macro-recall (\%)}, xmin=0.1, xmax=12, ymin=40, ymax=100,
+  legend style={font=\scriptsize, draw=none, fill=none, at={(0.5,1.02)}, anchor=south, legend columns=-1,
+  /tikz/every even column/.append style={column sep=6pt}}, clip=false]
+\fill[dmsaqua!10] (axis cs:0.1,81.38) rectangle (axis cs:12,100);
+\draw[dmsink, dashed, line width=0.8pt] (axis cs:0.1,81.38) -- (axis cs:12,81.38);
+\addplot[color=dmsblue, solid, line width=0.8pt, mark=*, mark size=2.2pt] coordinates {(0.613942,72.15) (0.813619,78.65) (1.06308,79.59) (1.61418,86.11)};
+\addlegendentry{Resize}
+\addplot[only marks, color=dmsblue, mark=*, mark size=2.2pt, mark options={fill=white}, forget plot] coordinates {(0.613942,72.15) (0.813619,78.65) (1.06308,79.59)};
+\addplot[color=dmsblue, densely dashed, line width=0.8pt, mark=*, mark size=2.2pt, forget plot] coordinates {(0.152766,43.25) (0.202685,63.76) (0.265051,65.65) (0.402826,70.36)};
+\addplot[only marks, color=dmsblue, mark=*, mark size=2.2pt, mark options={fill=white}, forget plot] coordinates {(0.152766,43.25) (0.202685,63.76) (0.265051,65.65) (0.402826,70.36)};
+\addplot[color=dmsorange, solid, line width=0.8pt, mark=square*, mark size=2.2pt] coordinates {(0.613942,65.35) (0.813619,77.12) (1.06308,81.51) (1.61418,83.85)};
+\addlegendentry{Crop}
+\addplot[only marks, color=dmsorange, mark=square*, mark size=2.2pt, mark options={fill=white}, forget plot] coordinates {(0.613942,65.35) (0.813619,77.12)};
+\addplot[color=dmsorange, densely dashed, line width=0.8pt, mark=square*, mark size=2.2pt, forget plot] coordinates {(0.152766,48.17) (0.202685,67.70) (0.265051,72.51) (0.402826,78.74)};
+\addplot[only marks, color=dmsorange, mark=square*, mark size=2.2pt, mark options={fill=white}, forget plot] coordinates {(0.152766,48.17) (0.202685,67.70) (0.265051,72.51) (0.402826,78.74)};
+\addplot[color=dmsaqua, solid, line width=0.8pt, mark=triangle*, mark size=2.2pt] coordinates {(0.613942,78.02) (0.813619,89.81) (1.06308,89.83) (1.61418,92.89)};
+\addlegendentry{Collage}
+\addplot[only marks, color=dmsaqua, mark=triangle*, mark size=2.2pt, mark options={fill=white}, forget plot] coordinates {(0.613942,78.02)};
+\addplot[color=dmsaqua, densely dashed, line width=0.8pt, mark=triangle*, mark size=2.2pt, forget plot] coordinates {(0.152766,46.23) (0.202685,73.76) (0.265051,81.53) (0.402826,83.84)};
+\addplot[only marks, color=dmsaqua, mark=triangle*, mark size=2.2pt, mark options={fill=white}, forget plot] coordinates {(0.152766,46.23) (0.202685,73.76)};
+\addplot[only marks, color=black, mark=diamond*, mark size=3pt] coordinates {(6.503,86.38)};
+\addlegendentry{Baseline}
+\draw[black, line width=1pt] (axis cs:0.265,81.53) circle (5pt);
+\end{axis}
+\end{tikzpicture}

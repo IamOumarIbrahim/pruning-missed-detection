@@ -1,0 +1,36 @@
+\definecolor{dmsblue}{HTML}{2A78D6}
+\definecolor{dmsorange}{HTML}{EB6834}
+\definecolor{dmsaqua}{HTML}{1BAF7A}
+\definecolor{dmsink}{HTML}{52514E}
+\begin{table*}[!t]
+\renewcommand{\arraystretch}{0.95}
+\caption{Test macro-recall (\%) of INT8 PTQ models across input, resolution, and sparsity}
+\label{tab:codesign_study}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Sparsity} \\
+\cmidrule(l){3-6}
+ & & 0\% & 30\% & 50\% & 70\% \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{320 px}: GFLOPs / MB} & 1.61 / 3.01 & 1.06 / 2.13 & 0.81 / 1.70 & 0.61 / 1.36 \\
+\cmidrule(l){3-6}
+ & Resize & 86.1 $\pm$ 1.0 \checkmark & 79.6 $\pm$ 6.7 $\times$ & 78.7 $\pm$ 4.1 $\times$ & 72.1 $\pm$ 3.7 $\times$ \\
+ & Crop & 83.8 $\pm$ 1.7 \checkmark & 81.5 $\pm$ 3.6 \checkmark & 77.1 $\pm$ 7.1 $\times$ & 65.4 $\pm$ 5.3 $\times$ \\
+ & Collage & 92.9 $\pm$ 0.2 \checkmark & 89.8 $\pm$ 1.5 \checkmark & 89.8 $\pm$ 0.5 \checkmark & 78.0 $\pm$ 0.9 $\times$ \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{160 px}: GFLOPs / MB} & 0.40 / 2.98 & 0.27 / 2.10 & 0.20 / 1.67 & 0.15 / 1.33 \\
+\cmidrule(l){3-6}
+ & Resize & 70.4 $\pm$ 1.8 $\times$ & 65.7 $\pm$ 3.5 $\times$ & 63.8 $\pm$ 0.5 $\times$ & 43.3 $\pm$ 4.3 $\times$ \\
+ & Crop & 78.7 $\pm$ 3.3 $\times$ & 72.5 $\pm$ 0.7 $\times$ & 67.7 $\pm$ 8.4 $\times$ & 48.2 $\pm$ 6.7 $\times$ \\
+ & Collage & 83.8 $\pm$ 4.8 \checkmark & \cellcolor{dmsaqua!22}\textbf{81.5 $\pm$ 4.3 \checkmark} & 73.8 $\pm$ 4.8 $\times$\textsuperscript{S} & 46.2 $\pm$ 2.5 $\times$ \\
+\midrule
+\multicolumn{2}{@{}l}{Baseline, 640 px, FP32} & \multicolumn{4}{l}{86.4 $\pm$ 1.3 at 6.50 GFLOPs / 10.12 MB} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\scriptsize Mean $\pm$ SD over three seeds. \checkmark: holds the 81.4\% floor. Shaded: the cheapest configuration that holds it. S: selected on validation by (\ref{eq:selection}).}
+\end{table*}
